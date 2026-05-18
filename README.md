@@ -16,7 +16,7 @@ This repository contains a minimal Python implementation of a Monitoring & Evalu
    cp .env.example .env
    ```
 
-3. Update `.env` with your OpenAI key, Google service account credentials path, and optional email SMTP settings.
+3. Update `.env` with your Gemini key, Google service account credentials path, and email SMTP settings.
 
 4. Update `config.yaml` with your Google Sheet URL, worksheet, columns, client type, and recipient groups.
 
@@ -33,6 +33,20 @@ For the current sheet, the configuration uses:
 The agent can also use a default target value instead of an explicit `target` column. In `config.yaml`, `default_target_value` is set to `80.0` for the current setup.
 
 The Watcher compares `actual` against the configured target and detects off-track indicators.
+
+## Email alerts
+
+When a row is off track, the email includes both the decision and the context behind it:
+
+- current value versus target
+- variance and percent gap
+- reporting period
+- duration and recurrence
+- trend and confidence
+- analyst assessment
+- probable cause
+
+This gives recipients the reason for the decision level instead of only receiving a short status line.
 
 ## Run
 
@@ -77,7 +91,7 @@ The trigger checks the sheet every 60 seconds. It only processes rows whose watc
 ## File overview
 
 - `src/agents/watcher.py` — reads Google Sheets and creates observations.
-- `src/agents/analyst.py` — sends observations and history to OpenAI for structured assessment.
+- `src/agents/analyst.py` — sends observations and history to Gemini for structured assessment.
 - `src/agents/decision_maker.py` — decides the appropriate response and invokes deterministic tools.
 - `src/tools/executor.py` — handles notification and logging execution.
 - `src/storage.py` — stores observation, assessment, and decision history in SQLite.
