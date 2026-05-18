@@ -1,0 +1,24 @@
+sheet_url: "https://docs.google.com/spreadsheets/d/1KLeq8H5oqIswKm-1wKiQ9x2EwQCjVNYd9w4dQhP_eCo/edit?gid=716950680#gid=716950680"
+worksheet_name: "Sheet1"
+client_type: "NGO"
+schedule: "daily"
+history_db_path: "data/history.db"
+indicator_column: "Employee Name"
+target_column: ""
+actual_column: "KPI Score (%)"
+date_columns:
+  - "Year"
+  - "Quarter"
+default_target_value: 80.0
+performance_band_column: "Performance Band"
+status_column: "status"
+default_recipients:
+  warning:
+    - "almond.owolabi001@gmail.com"
+  serious:
+    - "almond.owolabi01@gmail.com"
+  critical:
+    - "almond@projectenable.africa"
+email:
+  sender: "almond@stanforteedge.com"
+  subject_prefix: "[M&E Agent]"
